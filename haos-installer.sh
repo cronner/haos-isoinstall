@@ -31,6 +31,7 @@ set_strings(){
 case "$UI_LANG" in
 fr)
   S_STAGE_ASK="Pas assez de mémoire libre pour garder l'image en RAM (%s).\nAucun support inscriptible avec autant d'espace libre n'a été trouvé.\nBranche une clé USB ou un disque externe, puis choisis Réessayer : l'image y est téléchargée et vérifiée AVANT que quoi que ce soit soit effacé.\n\"Écrire en un seul passage\" efface au contraire le disque cible d'abord : si le réseau tombe ensuite, il reste un disque vide."
+  S_DL_NOSIZE="Le serveur n'a pas indiqué la taille de l'image.\n\nÉcrire en un seul passage efface d'abord le disque cible.\nSi le téléchargement échoue ensuite, le disque reste vide.\n\nContinuer avec l'écriture en un seul passage ?"
   S_STAGE_INFO="Pas assez de mémoire pour placer l'image en RAM.\nElle est téléchargée vers :\n%s\nRien n'est écrit sur le disque cible avant que le fichier soit complet et vérifié, et il en est effacé ensuite."
   S_STAGE_RETRY="Réessayer"
   S_STAGE_STREAM="Écrire en un seul passage"
@@ -139,6 +140,7 @@ fr)
 ;;
 de)
   S_STAGE_ASK="Zu wenig freier Arbeitsspeicher, um das Image im RAM zu halten (%s).\nEs wurde kein beschreibbares Medium mit so viel freiem Platz gefunden.\nSteck einen USB-Stick oder eine externe Festplatte an und wähle Erneut versuchen: das Image wird dorthin geladen und geprüft, BEVOR etwas gelöscht wird.\n\"In einem Durchgang schreiben\" löscht dagegen zuerst die Zieldiskette: bricht danach das Netz weg, bleibt eine leere Platte."
+  S_DL_NOSIZE="Der Server hat die Größe des Images nicht genannt.\n\nIn einem Durchgang schreiben löscht zuerst die Zieldiskette.\nBricht der Download danach ab, bleibt die Platte leer.\n\nMit dem Schreiben in einem Durchgang fortfahren?"
   S_STAGE_INFO="Zu wenig Arbeitsspeicher, um das Image im RAM abzulegen.\nEs wird geladen nach:\n%s\nAuf die Zieldiskette wird nichts geschrieben, bevor die Datei vollständig und geprüft ist; danach wird sie dort wieder gelöscht."
   S_STAGE_RETRY="Erneut versuchen"
   S_STAGE_STREAM="In einem Durchgang schreiben"
@@ -247,6 +249,7 @@ de)
 ;;
 da)
   S_STAGE_ASK="Der er ikke ledig hukommelse nok til at holde billedet i RAM (%s).\nDer blev ikke fundet et skrivbart medie med så meget ledig plads.\nSæt en USB-pind eller ekstern disk i, og vælg Prøv igen: billedet hentes dertil og kontrolleres, FØR noget slettes.\n\"Skriv i ét gennemløb\" sletter derimod måldisken først: falder nettet derefter, står du med en tom disk."
+  S_DL_NOSIZE="Serveren oplyste ikke, hvor stort billedet er.\n\n\"Skriv i ét gennemløb\" sletter måldisken først.\nFejler downloadet derefter, står du med en tom disk.\n\nFortsæt med skrivning i ét gennemløb?"
   S_STAGE_INFO="Der er ikke hukommelse nok til at lægge billedet i RAM.\nDet hentes til:\n%s\nDer skrives intet på måldisken, før filen er komplet og kontrolleret, og den slettes derfra igen bagefter."
   S_STAGE_RETRY="Prøv igen"
   S_STAGE_STREAM="Skriv i ét gennemløb"
@@ -355,6 +358,7 @@ da)
 ;;
 nl)
   S_STAGE_ASK="Niet genoeg vrij geheugen om de image in RAM te houden (%s).\nEr is geen beschrijfbaar medium met zoveel vrije ruimte gevonden.\nSluit een USB-stick of externe schijf aan en kies Opnieuw: de image wordt daarheen gedownload en gecontroleerd, VOORDAT er iets wordt gewist.\n\"In een keer schrijven\" wist juist eerst de doelschijf: valt het netwerk daarna weg, dan blijft er een lege schijf over."
+  S_DL_NOSIZE="De server heeft niet gezegd hoe groot de image is.\n\nIn een keer schrijven wist eerst de doelschijf.\nMislukt de download daarna, dan blijft de schijf leeg.\n\nDoorgaan met schrijven in een keer?"
   S_STAGE_INFO="Niet genoeg geheugen om de image in RAM te zetten.\nHij wordt gedownload naar:\n%s\nEr wordt niets naar de doelschijf geschreven voordat het bestand compleet en gecontroleerd is; daarna wordt het daar weer verwijderd."
   S_STAGE_RETRY="Opnieuw"
   S_STAGE_STREAM="In een keer schrijven"
@@ -463,6 +467,7 @@ nl)
 ;;
 es)
   S_STAGE_ASK="No hay memoria libre suficiente para mantener la imagen en RAM (%s).\nNo se encontro ningun medio escribible con ese espacio libre.\nConecta un pendrive o un disco externo y elige Reintentar: la imagen se descarga alli y se comprueba ANTES de borrar nada.\n\"Escribir en una pasada\" borra primero el disco destino: si la red cae despues, queda un disco vacio."
+  S_DL_NOSIZE="El servidor no indico el tamano de la imagen.\n\nEscribir en una pasada borra primero el disco destino.\nSi la descarga falla despues, queda un disco vacio.\n\nContinuar con la escritura en una pasada?"
   S_STAGE_INFO="No hay memoria suficiente para dejar la imagen en RAM.\nSe descarga en:\n%s\nNo se escribe nada en el disco destino hasta que el archivo este completo y comprobado, y despues se borra de alli."
   S_STAGE_RETRY="Reintentar"
   S_STAGE_STREAM="Escribir en una pasada"
@@ -571,6 +576,7 @@ es)
 ;;
 it)
   S_STAGE_ASK="Memoria libera insufficiente per tenere l'immagine in RAM (%s).\nNessun supporto scrivibile con altrettanto spazio libero e stato trovato.\nCollega una chiavetta o un disco esterno e scegli Riprova: l'immagine viene scaricata li e controllata PRIMA di cancellare qualsiasi cosa.\n\"Scrivere in un solo passaggio\" cancella invece prima il disco di destinazione: se la rete cade dopo, resta un disco vuoto."
+  S_DL_NOSIZE="Il server non ha indicato la dimensione dell'immagine.\n\nScrivere in un solo passaggio cancella prima il disco di destinazione.\nSe il download fallisce dopo, resta un disco vuoto.\n\nContinuare con la scrittura in un solo passaggio?"
   S_STAGE_INFO="Memoria insufficiente per mettere l'immagine in RAM.\nViene scaricata in:\n%s\nNon viene scritto nulla sul disco di destinazione finche il file non e completo e controllato, e poi viene cancellato da li."
   S_STAGE_RETRY="Riprova"
   S_STAGE_STREAM="Scrivere in un solo passaggio"
@@ -679,6 +685,7 @@ it)
 ;;
 pl)
   S_STAGE_ASK="Za malo wolnej pamieci, aby trzymac obraz w RAM (%s).\nNie znaleziono zapisywalnego nosnika z tyle wolnego miejsca.\nPodlacz pendrive lub dysk zewnetrzny i wybierz Ponow: obraz zostanie tam pobrany i sprawdzony, ZANIM cokolwiek zostanie usuniete.\n\"Zapis w jednym przebiegu\" najpierw czysci dysk docelowy: jesli siec padnie pozniej, zostanie pusty dysk."
+  S_DL_NOSIZE="Serwer nie podal rozmiaru obrazu.\n\nZapis w jednym przebiegu najpierw czysci dysk docelowy.\nJesli pobieranie potem sie nie uda, zostanie pusty dysk.\n\nKontynuowac zapis w jednym przebiegu?"
   S_STAGE_INFO="Za malo pamieci, aby umiescic obraz w RAM.\nJest pobierany do:\n%s\nNa dysk docelowy nic nie jest zapisywane, dopoki plik nie bedzie kompletny i sprawdzony, a potem jest stamtad usuwany."
   S_STAGE_RETRY="Ponow"
   S_STAGE_STREAM="Zapis w jednym przebiegu"
@@ -787,6 +794,7 @@ pl)
 ;;
 sv)
   S_STAGE_ASK="For lite ledigt minne for att halla avbilden i RAM (%s).\nInget skrivbart media med sa mycket ledigt utrymme hittades.\nAnslut ett USB-minne eller en extern disk och valj Forsok igen: avbilden hamtas dit och kontrolleras INNAN nagot raderas.\n\"Skriv i ett genomlop\" raderar i stallet maldisken forst: tappar natverket efterat star du med en tom disk."
+  S_DL_NOSIZE="Servern angav inte hur stor avbilden ar.\n\nSkriv i ett genomlop raderar maldisken forst.\nMisslyckas nedladdningen efterat star du med en tom disk.\n\nFortsatt med skrivning i ett genomlop?"
   S_STAGE_INFO="For lite minne for att lagga avbilden i RAM.\nDen hamtas till:\n%s\nIngenting skrivs till maldisken forran filen ar komplett och kontrollerad, och den tas bort darifran efterat."
   S_STAGE_RETRY="Forsok igen"
   S_STAGE_STREAM="Skriv i ett genomlop"
@@ -895,6 +903,7 @@ sv)
 ;;
 pt)
   S_STAGE_ASK="Memoria livre insuficiente para manter a imagem em RAM (%s).\nNao foi encontrado nenhum suporte de escrita com esse espaco livre.\nLigue uma pen ou um disco externo e escolha Repetir: a imagem e descarregada para la e verificada ANTES de apagar seja o que for.\n\"Escrever de uma so vez\" apaga primeiro o disco de destino: se a rede cair depois, fica um disco vazio."
+  S_DL_NOSIZE="O servidor nao indicou o tamanho da imagem.\n\nEscrever de uma so vez apaga primeiro o disco de destino.\nSe a descarga falhar depois, fica um disco vazio.\n\nContinuar com a escrita de uma so vez?"
   S_STAGE_INFO="Memoria insuficiente para colocar a imagem em RAM.\nE descarregada para:\n%s\nNada e escrito no disco de destino enquanto o ficheiro nao estiver completo e verificado, e depois e apagado de la."
   S_STAGE_RETRY="Repetir"
   S_STAGE_STREAM="Escrever de uma so vez"
@@ -1003,6 +1012,7 @@ pt)
 ;;
 ru)
   S_STAGE_ASK="Недостаточно свободной памяти, чтобы держать образ в ОЗУ (%s).\nНе найден носитель для записи с таким объёмом свободного места.\nПодключите флешку или внешний диск и выберите Повторить: образ будет скачан туда и проверен ДО того, как что-либо будет стёрто.\n\"Запись в один проход\" наоборот сначала стирает целевой диск: если после этого пропадёт сеть, останется пустой диск."
+  S_DL_NOSIZE="Сервер не указал размер образа.\n\nЗапись в один проход сначала стирает целевой диск.\nЕсли после этого загрузка прервётся, диск останется пустым.\n\nПродолжить запись в один проход?"
   S_STAGE_INFO="Недостаточно памяти, чтобы разместить образ в ОЗУ.\nОн скачивается в:\n%s\nНа целевой диск ничего не пишется, пока файл не будет полностью скачан и проверен; после записи он оттуда удаляется."
   S_STAGE_RETRY="Повторить"
   S_STAGE_STREAM="Запись в один проход"
@@ -1111,6 +1121,7 @@ ru)
 ;;
 cs)
   S_STAGE_ASK="Nedostatek volné paměti pro uložení obrazu do RAM (%s).\nNebylo nalezeno zapisovatelné médium s tolika volného místa.\nPřipojte USB disk nebo externí disk a zvolte Zkusit znovu: obraz se tam stáhne a ověří, NEŽ se cokoli smaže.\n\"Zápis v jednom průchodu\" naopak nejprve smaže cílový disk: pokud potom vypadne síť, zůstane prázdný disk."
+  S_DL_NOSIZE="Server neuvedl velikost obrazu.\n\nZapis v jednom pruchodu nejprve smaze cilovy disk.\nPokud potom stahovani selze, zustane prazdny disk.\n\nPokracovat zapisem v jednom pruchodu?"
   S_STAGE_INFO="Nedostatek paměti pro umístění obrazu do RAM.\nStahuje se do:\n%s\nNa cílový disk se nic nezapisuje, dokud není soubor kompletní a ověřený; potom se odtud smaže."
   S_STAGE_RETRY="Zkusit znovu"
   S_STAGE_STREAM="Zapis v jednom pruchodu"
@@ -1219,6 +1230,7 @@ cs)
 ;;
 no)
   S_STAGE_ASK="For lite ledig minne til å holde bildet i RAM (%s).\nFant ingen skrivbart medium med så mye ledig plass.\nKoble til en USB-pinne eller en ekstern disk og velg Prøv igjen: bildet lastes ned dit og kontrolleres FØR noe slettes.\n\"Skriv i én omgang\" sletter i stedet måldisken først: faller nettet ut etterpå, står du igjen med en tom disk."
+  S_DL_NOSIZE="Serveren oppgav ikke hvor stort bildet er.\n\nSkriv i én omgang sletter maldisken først.\nFeiler nedlastingen etterpå, star du med en tom disk.\n\nFortsette med skriving i én omgang?"
   S_STAGE_INFO="For lite minne til å legge bildet i RAM.\nDet lastes ned til:\n%s\nIngenting skrives til måldisken før filen er komplett og kontrollert, og den slettes derfra etterpå."
   S_STAGE_RETRY="Prøv igjen"
   S_STAGE_STREAM="Skriv i én omgang"
@@ -1327,6 +1339,7 @@ no)
 ;;
 fi)
   S_STAGE_ASK="Liian vähän vapaata muistia kuvan pitämiseksi RAMissa (%s).\nKirjoitettavaa mediaa, jossa on niin paljon vapaata tilaa, ei löytynyt.\nKytke USB-muistitikku tai ulkoinen levy ja valitse Yritä uudelleen: kuva ladataan sinne ja tarkistetaan ENNEN kuin mitään poistetaan.\n\"Kirjoita yhdellä kertaa\" poistaa sen sijaan kohdelevyn ensin: jos verkko katkeaa sen jälkeen, jäljelle jää tyhjä levy."
+  S_DL_NOSIZE="Palvelin ei kertonut kuvan kokoa.\n\nKirjoita yhdellä kertaa poistaa ensin kohdelevyn.\nJos lataus epäonnistuu sen jälkeen, levy jää tyhjäksi.\n\nJatketaanko kirjoittamista yhdellä kertaa?"
   S_STAGE_INFO="Liian vähän muistia kuvan sijoittamiseksi RAMiin.\nSe ladataan kohteeseen:\n%s\nKohdelevylle ei kirjoiteta mitään ennen kuin tiedosto on valmis ja tarkistettu, ja se poistetaan siltä kirjoituksen jälkeen."
   S_STAGE_RETRY="Yritä uudelleen"
   S_STAGE_STREAM="Kirjoita yhdellä kertaa"
@@ -1435,6 +1448,7 @@ fi)
 ;;
 *)
   S_STAGE_ASK="Not enough free memory to hold the image in RAM (%s).\nNo writable stick or external disk with that much free space was found.\nPlug one in and choose Retry: the image is downloaded there and checked BEFORE anything is erased.\n\"Write in one pass\" instead erases the target disk first: a network drop after that leaves an empty disk."
+  S_DL_NOSIZE="The server did not say how large the image is.\n\nWriting in one pass erases the target disk first.\nIf the download fails after that, the disk is left empty.\n\nContinue with the one-pass write?"
   S_STAGE_INFO="Not enough memory to stage the image in RAM.\nIt is being downloaded to:\n%s\nNothing is written to the target disk until the file is complete and checked, and it is deleted from there once the write is done."
   S_STAGE_RETRY="Retry"
   S_STAGE_STREAM="Write in one pass"
@@ -2843,10 +2857,34 @@ resolve_version(){
   [ -n "$HAOS_VERSION" ] || die "$S_VER_FAIL"
 
   IMG_URL="https://github.com/home-assistant/operating-system/releases/download/${HAOS_VERSION}/haos_${HAOS_BOARD}-${HAOS_VERSION}.img.xz"
+  if ! curl -fsI --max-time 15 "$IMG_URL" >/dev/null 2>>"$LOG"; then
+    # The channel pointed at a release that does not carry this board's image
+    # yet: stable.json can name a version whose asset is still being published
+    # (some boards ship first), and the GitHub "latest" tag can be ahead of the
+    # x86-64 asset. Walk the recent releases and take the newest one that has
+    # the file, instead of stopping on a release that is real but unusable.
+    logx "no $HAOS_BOARD image in release $HAOS_VERSION, looking through recent releases"
+    local tag url found=0 orig="$HAOS_VERSION"
+    while read -r tag; do
+      [[ "$tag" =~ ^[0-9]+(\.[0-9]+)+$ ]] || continue
+      [ "$tag" = "$HAOS_VERSION" ] && continue
+      url="https://github.com/home-assistant/operating-system/releases/download/${tag}/haos_${HAOS_BOARD}-${tag}.img.xz"
+      if curl -fsI --max-time 15 "$url" >/dev/null 2>>"$LOG"; then
+        HAOS_VERSION="$tag"
+        IMG_URL="$url"
+        VER_SRC="$VER_SRC, newest release that has the image"
+        found=1
+        break
+      fi
+    done < <(curl -fsSL --max-time 15 \
+      "https://api.github.com/repos/home-assistant/operating-system/releases?per_page=15" \
+      2>>"$LOG" | grep -oP '"tag_name":\s*"\K[^"]+' || true)
+    [ "$found" -eq 1 ] \
+      || die "$(printf "$S_VER_NOIMG" "$HAOS_VERSION" "$IMG_URL")"
+    logx "release $orig has no image; switched to $HAOS_VERSION from the release list"
+  fi
   logx "version resolved: $HAOS_VERSION (board $HAOS_BOARD, source $VER_SRC)"
   logx "image: $IMG_URL"
-  curl -fsI --max-time 15 "$IMG_URL" >/dev/null 2>>"$LOG" \
-    || die "$(printf "$S_VER_NOIMG" "$HAOS_VERSION" "$IMG_URL")"
 }
 
 # ---------------------------------------------------------------------------
@@ -3222,7 +3260,7 @@ choose_image_source(){
 # Resume is only possible because the file is on the disk: curl cannot seek in a
 # pipe, and a resume there re-injects bytes into the xz stream and corrupts it.
 download_image(){
-  local dst="$1" size="$2" have rc detail bad=0
+  local dst="$1" size="$2" have rc detail bad=0 tries=0
   while :; do
     have=0
     [ -f "$dst" ] && have=$(stat -c%s "$dst" 2>/dev/null || echo 0)
@@ -3253,7 +3291,15 @@ download_image(){
       logx "download interrupted (curl code $rc, $(stat -c%s "$dst" 2>/dev/null || echo 0) bytes on disk)"
       # The partial file is KEPT: that is exactly what makes the resume useful.
       if [ -n "$UNATTENDED" ]; then
-        die "$(printf "$S_DL_ABORT" "$detail" "$LOG")"
+        # Nobody is there to press Retry. Try a few times on our own, resuming
+        # from the partial file, before giving up.
+        tries=$(( tries + 1 ))
+        if [ "$tries" -ge 3 ]; then
+          die "$(printf "$S_DL_ABORT" "$detail" "$LOG")"
+        fi
+        logx "UNATTENDED: download interrupted, retrying in 5 s (attempt $tries of 3)"
+        sleep 5
+        continue
       fi
       wt_yesno "$S_WARN" "$(printf "$S_DL_RETRY" "$rc" "$detail")" \
         || die "$(printf "$S_DL_ABORT" "$detail" "$LOG")"
@@ -3310,6 +3356,18 @@ flash(){
     # passed its .xz check. It is read from there as it is.
     d_file="$IMG_FILE"
     logx "offline: writing from $d_file, nothing to stage or fetch"
+  elif [ "$dl" -eq 0 ]; then
+    # No Content-Length: the size is unknown, so nothing can be staged or
+    # checked before the write. In the wizard that is a question, never a
+    # silent choice; unattended is refused in the streaming branch below
+    # unless STREAM=yes was written down.
+    logx "content length unknown from $IMG_URL"
+    if [ -z "$UNATTENDED" ]; then
+      wt_yesno "$S_WARN" "$S_DL_NOSIZE" \
+        --yes-button "$S_STAGE_STREAM" --no-button "$S_STOP" \
+        || die "$S_CANCELLED"
+      logx "unknown size: one-pass write chosen by the user"
+    fi
   elif [ "$dl" -gt 0 ]; then
     if [ "$avail_kb" -gt "$need_kb" ]; then
       d_file=/tmp/haos.img.xz
@@ -3362,11 +3420,16 @@ flash(){
     [[ "$usize" =~ ^[0-9]+$ ]] && (( usize > 0 )) || usize=""
     pvargs=()
     if [ -n "$usize" ]; then pvargs=(-s "$usize"); fi
+    # pv's progress goes to the console. Without a usable /dev/tty (no
+    # controlling terminal), opening it would fail and, with pipefail, make the
+    # whole write pipeline fail AFTER the disk was erased: fall back to /dev/null.
+    local pv_err=/dev/null
+    { true >/dev/tty; } 2>/dev/null && pv_err=/dev/tty
     clear
     printf '\n  %s\n\n' "$(printf "$S_WRITE_HEAD" "$TARGET")"
     t0=$SECONDS
     xz -dc "$d_file" 2>>"$LOG" \
-      | pv "${pvargs[@]}" 2>/dev/tty \
+      | pv "${pvargs[@]}" 2>"$pv_err" \
       | tee >(sha256sum | cut -d' ' -f1 > /tmp/haos-img.sha256) \
             >(wc -c > /tmp/haos-img.size) \
       | dd of="$TARGET" bs=4M conv=fsync 2>>"$LOG"
@@ -3433,8 +3496,8 @@ verify(){
   # give a truncated checksum, hence a FALSE failing-disk alert: we wait briefly
   # until complete values are available.
   for i in {1..20}; do
-    expect=$(tr -d ' \n' < /tmp/haos-img.sha256 2>/dev/null)
-    size=$(tr -d ' \n' < /tmp/haos-img.size 2>/dev/null)
+    expect=$(tr -d ' \n' 2>/dev/null < /tmp/haos-img.sha256)
+    size=$(tr -d ' \n' 2>/dev/null < /tmp/haos-img.size)
     [[ "$expect" =~ ^[0-9a-f]{64}$ ]] && [[ "$size" =~ ^[0-9]+$ ]] && break
     sleep 1
   done

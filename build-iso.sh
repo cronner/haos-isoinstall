@@ -285,6 +285,29 @@ grep -rn '^timeout \|^set timeout' config/bootloaders/ || echo "  (none - check 
 echo ">>> Build (access to the Debian mirrors required)..."
 lb build
 
+# Verify that the timeout edits reached the finished image. The sed above
+# matches the template's current text; if an upstream live-build renames or
+# restructures the boot configs, it would change nothing and report no error.
+TIMEOUT_CFGS=$(find binary -type f \( -name 'isolinux.cfg' -o -name 'syslinux.cfg' \
+  -o -name 'extlinux.conf' -o -name 'grub.cfg' \) 2>/dev/null || true)
+[ -n "$TIMEOUT_CFGS" ] \
+  || { echo "ERROR: no boot-loader config under binary/ to verify the timeouts in"; exit 1; }
+bad_timeout=0
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  if grep -qE '^[[:space:]]*(set[[:space:]]+)?timeout[= ][[:space:]]*0[[:space:]]*$' "$f"; then
+    echo "ERROR: $f still waits for ever (timeout 0)"
+    bad_timeout=1
+  fi
+  if ! grep -qE '^[[:space:]]*(set[[:space:]]+)?timeout[= ][[:space:]]*[0-9]+' "$f"; then
+    echo "ERROR: $f has no boot timeout"
+    bad_timeout=1
+  fi
+done <<< "$TIMEOUT_CFGS"
+[ "$bad_timeout" -eq 0 ] || exit 1
+echo ">>> Boot timeouts verified in the finished image:"
+echo "$TIMEOUT_CFGS" | sed 's/^/    /'
+
 ISO=$(ls -1 live-image-*.iso 2>/dev/null | head -1)
 [ -n "$ISO" ] || { echo ">>> ISO: failed"; exit 1; }
 

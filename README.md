@@ -494,6 +494,10 @@ disks; accept a `DISK=` that the wizard would not have offered (the boot medium,
 the stick holding the image or the config, a Ventoy stick, anything carrying an
 ISO); write to a disk under 32 GB; download when there is no network and no local
 image; and use the destructive one-pass write unless `STREAM=yes` says so.
+A download that drops is resumed automatically, up to three attempts; in the
+wizard it still asks before giving up. If the server sends no size for the
+image, the wizard asks before the one-pass write, and unattended refuses it
+unless `STREAM=yes` is set.
 
 If anything fails, the log is copied to a stick if one is mounted, the reason is
 printed on screen, and the PC powers off after 20 seconds rather than waiting for

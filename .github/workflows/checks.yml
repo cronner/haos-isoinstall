@@ -44,9 +44,15 @@ jobs:
       - name: Unattended mode
         run: bash tests/unattended.sh
 
+      # flash(), prepare_disk(), verify() and finalize() run against stubs: the
+      # destructive path and its guards are the part that cannot be reviewed by
+      # reading alone.
+      - name: Flash, erase, verify and finalize
+        run: bash tests/flash.sh
+
       - name: ShellCheck
         run: |
           # Warnings stay informative so that style does not break anything;
           # only real errors block.
-          shellcheck -S warning build-iso.sh haos-installer.sh tests/strings.sh tests/stage.sh tests/image.sh tests/unattended.sh || true
-          shellcheck -S error build-iso.sh haos-installer.sh tests/strings.sh tests/stage.sh tests/image.sh tests/unattended.sh
+          shellcheck -S warning build-iso.sh haos-installer.sh tests/strings.sh tests/stage.sh tests/image.sh tests/unattended.sh tests/flash.sh || true
+          shellcheck -S error build-iso.sh haos-installer.sh tests/strings.sh tests/stage.sh tests/image.sh tests/unattended.sh tests/flash.sh
