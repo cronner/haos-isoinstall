@@ -49,5 +49,6 @@
 # writes before it can read anything back.
 #STREAM=yes
 
-# Reformat this stick at the end, as the wizard offers to.
+# Reformat this stick at the end, as the wizard offers to. In unattended mode
+# this key is the consent: no typed YES is asked.
 #FORMAT=yes

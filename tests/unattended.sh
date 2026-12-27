@@ -582,6 +582,32 @@ grep -q 'haos-installer.cfg.unattended' build-iso.sh \
 grep -q 'includes.chroot/etc/haos-installer.cfg' build-iso.sh \
   || ko 'build-iso.sh does not bake the config into the image'
 
+# ---- 23. the reformat step never waits for a typed YES unattended ----------
+# reformat_stick() asks the wizard user to type YES. Under UNATTENDED nobody can
+# type anything, so FORMAT=yes in the config is the consent and no box may open:
+# a box there would hang the run after a finished installation.
+eval "$(awk -v n=reformat_confirm '$0 ~ "^" n "\\(\\)\\{" {f=1} f{print} f&&/^}$/{exit}' "$SRC")"
+declare -F reformat_confirm >/dev/null || ko 'reformat_confirm not found in the script'
+S_FMT_ASK='reformat %s?'
+S_FMT_TYPE='type YES'
+S_WARN='warning'
+ANS=""
+# The call runs in a command substitution, so a counter variable would not
+# survive; a file records whether a box was opened. The real call swaps fds
+# (3>&1 1>&2 2>&3), so the answer is printed on stderr.
+WHIP_LOG="$tmp/whiptail-calls"
+: > "$WHIP_LOG"
+whiptail(){ printf 'x\n' >> "$WHIP_LOG"; [ -n "$ANS" ] && printf '%s\n' "$ANS" >&2; return 0; }
+UNATTENDED=yes
+reformat_confirm sdb || ko 'reformat_confirm refused unattended FORMAT=yes'
+[ ! -s "$WHIP_LOG" ] \
+  || ko 'reformat_confirm opened a box in unattended mode: the run would wait for a typed YES'
+UNATTENDED=""; ANS="YES"
+reformat_confirm sdb || ko 'reformat_confirm did not accept a typed YES'
+[ "$(wc -l < "$WHIP_LOG")" -eq 1 ] || ko 'reformat_confirm lost its typed-YES box in the wizard'
+ANS="no"
+reformat_confirm sdb && ko 'reformat_confirm accepted anything other than YES'
+
 rm -rf "$tmp"
 
 if [ "$fail" -ne 0 ]; then

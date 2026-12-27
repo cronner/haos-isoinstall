@@ -123,7 +123,7 @@ not to this repository.
   UEFI (no Legacy/CSM mode, see step 3)
 - A PC **dedicated** to Home Assistant — **its disk will be completely erased**
 - **32 GB of disk** minimum, **2 GB of RAM** minimum
-- A **USB stick** of 1 GB or more (its contents will be erased)
+- A **USB stick** of 2 GB or more (its contents will be erased)
 - An **Ethernet cable** — recommended; Wi-Fi is offered as a fallback
 
 It also works in a **virtual machine**, and every hypervisor with UEFI firmware
@@ -450,7 +450,7 @@ unattended image has one), a `haos-installer.cfg` found on a medium, and the
 kernel command line. Each layer sets only the keys it names, so a two-line stick
 changes `LANG=` or `POWEROFF=` on the unattended image without an image being
 rebuilt, and `haos.disk=` typed at the boot menu overrides everything. The log
-names every layer that was read and every key that won.
+names every layer that was read, and the banner records the values in effect.
 
 The file is plain text, one `KEY=value` per line, `#` starts a comment, and a
 file saved on Windows with CRLF line endings is fine:
@@ -477,7 +477,7 @@ IMAGE=haos_generic-x86-64-18.1.img.xz
 | `LANG=da` | One of the 14 languages; its keyboard layout is applied. Default: English. |
 | `KEYBOARD=dk` | Override the layout on its own: `layout` or `layout\|variant` (`fr\|ch`). |
 | `POWEROFF=yes` | Power the PC off when done instead of rebooting into Home Assistant. |
-| `FORMAT=yes` | Allow the installer stick to be reformatted at the end, as the wizard offers. Off by default: it is the only way back into the installer. |
+| `FORMAT=yes` | Allow the installer stick to be reformatted at the end, as the wizard offers. Off by default: it is the only way back into the installer. In unattended mode `FORMAT=yes` is the consent, so no typed `YES` is asked. |
 | `STREAM=yes` | Allow the one-pass write when RAM is too small and there is no medium to stage the image on. That write erases the disk **before** the download is checked; off by default. |
 
 What it does on its own: skips the language, welcome and image-source screens,

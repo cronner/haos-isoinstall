@@ -47,15 +47,16 @@ jobs:
       - uses: actions/checkout@v7
 
       # The downloads are the slow part of the install steps below. The key
-      # carries the workflow file, so editing the package list still gets a
-      # clean cache instead of a stale one.
+      # carries the workflow file AND build-iso.sh (where the package list
+      # lives), so editing the package list still gets a clean cache instead of
+      # a stale one.
       - name: Cache the Debian package index
         uses: actions/cache@v4
         with:
           path: |
             /var/cache/apt/archives
             /var/lib/apt/lists
-          key: apt-trixie-${{ hashFiles('.github/workflows/build-iso.yml') }}
+          key: apt-trixie-${{ hashFiles('.github/workflows/build-iso.yml', 'build-iso.sh') }}
           restore-keys: apt-trixie-
 
       - name: Syntax check
@@ -209,7 +210,7 @@ jobs:
             Norwegian, Polish, Portuguese, Russian, Spanish, Swedish.
 
             The Home Assistant OS image is **not** inside the ISO: it is downloaded
-            during the installation, so this stays small (~470 MiB) and always
+            during the installation, so this stays small (~410 MiB) and always
             installs the latest published version. If you already have that image,
             the wizard writes it from a USB stick instead and skips the network
             entirely: the file must be named `haos_generic-x86-64-<version>.img.xz`

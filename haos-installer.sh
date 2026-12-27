@@ -2541,6 +2541,27 @@ describe_part(){
 #        3 = failure AFTER erasing started: the stick is no longer bootable
 # The 2/3 distinction is not cosmetic: it decides whether we may tell the user
 # that their stick still works as an installer.
+# The typed confirmation lives in its own function: in unattended mode nobody is
+# at the keyboard to type YES, so FORMAT=yes in the config is the written
+# consent (the same way WIPE=yes stands in for the disk step) and no box opens.
+reformat_confirm(){                            # <device name without /dev/>
+  local dev="$1" ans msg
+  if [ -n "${UNATTENDED:-}" ]; then
+    logx "unattended: reformatting /dev/$dev as the config asked (FORMAT=yes)"
+    return 0
+  fi
+  msg="$(printf "$S_FMT_ASK" "$(describe_part "/dev/$dev")")$'\n\n'$S_FMT_TYPE"
+  wt_dims "$msg"
+  ans=$(whiptail --title "$S_WARN${STEP:+  [$STEP]}" $WT_SCROLL \
+        --inputbox "$msg" "$WT_H" "$WT_W" 3>&1 1>&2 2>&3) \
+    || { logx "reformat refused by the user"; return 1; }
+  ans=$(printf '%s' "$ans" | tr -d '[:space:]' | tr '[:lower:]' '[:upper:]')
+  if [ "$ans" != "YES" ]; then
+    logx "reformat refused: YES not typed"
+    return 1
+  fi
+  return 0
+}
 # Is the boot medium something we can honestly offer to reformat? Only a whole,
 # writable, removable or USB-attached disk qualifies. A virtual CD -- the usual
 # boot medium in a virtual machine, /dev/sr0 with TYPE "rom" -- an internal disk
@@ -2588,19 +2609,7 @@ reformat_stick(){
     fi
   done
 
-  # Typed confirmation, exactly like the disk step: the stick is the only way
-  # back into the installer, so a stray keypress must not be able to destroy it.
-  local ans msg
-  msg="$(printf "$S_FMT_ASK" "$(describe_part "/dev/$dev")")$'\n\n'$S_FMT_TYPE"
-  wt_dims "$msg"
-  ans=$(whiptail --title "$S_WARN${STEP:+  [$STEP]}" $WT_SCROLL \
-        --inputbox "$msg" "$WT_H" "$WT_W" 3>&1 1>&2 2>&3) \
-    || { logx "reformat refused by the user"; return 1; }
-  ans=$(printf '%s' "$ans" | tr -d '[:space:]' | tr '[:lower:]' '[:upper:]')
-  if [ "$ans" != "YES" ]; then
-    logx "reformat refused: YES not typed"
-    return 1
-  fi
+  reformat_confirm "$dev" || return 1
 
   # ---- FROM HERE ON THE STICK IS MODIFIED: any failure returns 3, not 2. ----
   # 0x0c = FAT32 LBA, boot set, start at 1 MiB (alignment).
@@ -2711,7 +2720,7 @@ setup_network(){
   # menu -- a prompt nobody answers is a hang. The offline path never gets here
   # (an image on a stick needs no network), so failing is the honest answer.
   if [ -n "$UNATTENDED" ]; then
-    wait_net 20 || die "$S_UNAT_NONET"
+    wait_net 40 || die "$S_UNAT_NONET"        # 40 x 0.5 s = 20 s, as documented
     return 0
   fi
 
@@ -3378,6 +3387,13 @@ flash(){
     # Reached only when there is nowhere to stage the image: too little RAM and no
     # writable medium. This is the old worst case, the disk being erased before the
     # download is known to work, and S_STAGE_ASK has just said so.
+    # Also reached when the server sent no Content-Length (dl=0): the branch above
+    # is then skipped, so the unattended guard has to live here too -- otherwise
+    # WIPE=yes alone would be enough to erase the disk before the download is
+    # checked, bypassing STREAM=yes.
+    if [ -n "$UNATTENDED" ] && [ -z "$CFG_STREAM" ]; then
+      die "$(printf "$S_UNAT_NOSTAGE" "?")"
+    fi
     prepare_disk
     t0=$SECONDS
     # --speed-limit/--speed-time: without them, a network drop left curl waiting
@@ -3493,7 +3509,8 @@ write_fallback_profile(){
       printf '\n[802-11-wireless-security]\n'
       printf 'key-mgmt=%s\n' "$km"
       [ "$km" = "wpa-psk" ] && printf 'auth-alg=open\n'
-      printf 'psk=%s\n' "$WIFI_PSK"
+      # OWE has no passphrase: a psk= line would make NM reject the profile.
+      case "$km" in wpa-psk|sae) printf 'psk=%s\n' "$WIFI_PSK" ;; esac
     fi
     printf '\n[ipv4]\nmethod=auto\n\n'
     printf '[ipv6]\naddr-gen-mode=stable-privacy\nmethod=auto\n'
@@ -3576,8 +3593,8 @@ push_wifi_config(){
       return 2
     fi
     case "$km" in
-      none|wpa-eap|wpa-eap-suite-b-192)
-        # WEP and enterprise: do not guess a format we do not master.
+      none|owe|wpa-eap|wpa-eap-suite-b-192)
+        # WEP, OWE and enterprise: do not guess a format we do not master.
         logx "Wi-Fi profile NOT injected: key-mgmt=$km not handled by the fallback"
         sync; umount "$mnt" 2>>"$LOG" || true
         return 2 ;;
